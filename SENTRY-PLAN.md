@@ -34,7 +34,7 @@ Keep src/core pure (manifest, rules, scoring, seeded RNG) and src/ui thin (Canva
 - [x] 5. Add src/core/levels.ts that turns archive folders into level risk profiles; test difficulty/risk mapping
 - [x] 6. Add src/ui/runner.ts Canvas renderer and input loop; verify it renders a seeded run
 - [x] 7. Add inspection prompt UI that pauses the run and shows asset provenance; test decision application through core
-- [ ] 8. Add run log and replay/seed controls; test that the same seed reproduces the same run
+- [x] 8. Add run log and replay/seed controls; test that the same seed reproduces the same run
 - [ ] 9. Add sample archive fixtures under assets/sample with known good and unknown assets; test scanner against them
 - [ ] 10. Add CLI command to rebuild manifest from an archive folder and print summary; test output JSON
 - [ ] 11. Wire UI decisions to core scoring and show fuel/risk HUD; test one full run end to end

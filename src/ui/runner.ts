@@ -1,6 +1,7 @@
 import type { Manifest, AssetEntry } from '../core/manifest';
 import { newRun, applyDecision, decideLane, type RunState, type Lane, type Rng } from '../core/rules';
 import { buildPrompt, type PromptModel } from './prompt';
+import { buildLog, replay as replayRun, type RunLog } from '../core/log';
 
 export interface SceneAsset {
   id: string;
@@ -72,7 +73,10 @@ export class Runner {
   private last = 0;
   private onDecision?: (rec: { assetId: string; lane: Lane }) => void;
 
+  seed: number | string;
+
   constructor(private canvas: HTMLCanvasElement, opts: RunnerOptions) {
+    this.seed = opts.seed;
     const { state, rng } = newRun(opts.seed);
     this.state = state;
     this.rng = rng;
@@ -100,6 +104,24 @@ export class Runner {
   stop() {
     this.running = false;
     cancelAnimationFrame(this.raf);
+  }
+
+  /** Build the current run log from the live state. */
+  getLog(): RunLog {
+    return buildLog(this.seed, this.state, this.maxSteps);
+  }
+
+  /** Restart the run with a new seed (or the same seed to replay). */
+  replay(seed?: number | string) {
+    this.seed = seed ?? this.seed;
+    const { state, rng } = newRun(this.seed);
+    this.state = state;
+    this.rng = rng;
+    this.pendingAsset = null;
+    this.pendingPrompt = null;
+    this.scroll = 0;
+    this.draw();
+    return this.state;
   }
 
   /** Advance one decision. With prompts on, pauses and returns the prompt instead. */
