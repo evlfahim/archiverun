@@ -2,24 +2,39 @@
 
 A browser endless runner where every sprite, texture and level you pass is an archived asset whose provenance you inspect — and those inspections decide whether you **repair**, **flee**, or take the risky **inspect** route.
 
+![ArchiveRun runner](docs/screenshots/runner.png)
+
 Provenance is the mechanic, not decoration: licensed/verified assets feed fuel, unknown/duplicate assets drain it.
 
-## Stack
+## Why ArchiveRun
 
-TypeScript + Vite + Canvas + Vitest. No engine install, no paid services.
+| Alternative | What it does | What ArchiveRun adds |
+| --- | --- | --- |
+| FFX Runner | Runner tension with fuel/repair | Replaces fuel/repair with asset-provenance decisions |
+| JMPR / JMPR-style Unity runners | Runs in-browser, no engine install | Local browser build with inspectable archive metadata (license, hashes, tags, difficulty) as gameplay |
+| Generic asset-runner clones | Sprites + obstacles | Provenance is the mechanic, not decoration |
+| Simple Android runners | Endless runner | Inspectable archive metadata, licenses, hashes and level difficulty as gameplay |
 
-## Run locally
+## Features
+
+- Local asset-archive scanner: builds a manifest from sprites, textures and levels (source path, format, dimensions, license, author, hash, tags)
+- Canvas browser runner with three lanes: **inspect**, **repair**, **flee**
+- Inspection prompts at checkpoints: verify license, compare duplicates, or read level notes before committing
+- Provenance-driven scoring: licensed/verified assets feed fuel; unknown/duplicate assets drain it
+- Level-select as archive triage: each level is a folder of assets with a difficulty and risk profile
+- Run log recording every asset inspected and the decision made
+- Deterministic seeded runs for replay and testing
+- Pure core logic (`src/core`) separate from rendering, exposed as an ESM plugin entry
+
+## Install and run
 
 ```bash
 npm install
-npm test          # 40 tests
-npm run dev       # Vite dev server (browser runner at http://localhost:5173/)
-npm run build     # production build
+npm run dev       # Vite dev server — browser runner at http://localhost:5173/
+npm run build     # production build (vite + tsc core artifact)
 ```
 
 The root `index.html` loads `src/ui/main.ts`, which mounts the Canvas runner (`src/ui/runner.ts`) with the bundled sample manifest (`src/ui/sample-manifest.json`, generated from `assets/sample`).
-
-The runner is driven by a seeded RNG, so the same seed always replays the same run.
 
 ### Controls
 
@@ -28,10 +43,10 @@ The runner is driven by a seeded RNG, so the same seed always replays the same r
 
 Inspection prompts pause the run and show the asset's provenance (path, format, dimensions, bytes, hash, license, author, tags, risk, fuel value). Resolving the prompt applies the decision through core scoring.
 
-To regenerate the bundled browser manifest after changing `assets/sample`:
+## Tests
 
 ```bash
-node --experimental-strip-types scripts/build-browser-manifest.ts assets/sample src/ui/sample-manifest.json
+npm test          # Vitest suite (41 tests)
 ```
 
 ## Add an archive
@@ -65,7 +80,13 @@ npm run manifest -- my-archive
 
 This prints JSON with counts, manifest hash, validation issues (missing license/author/dimensions) and per-level risk profiles. Exit codes: 0 on success, 1 on scan error, 2 on usage error (no folder given).
 
-## Wrap src/core as a plugin
+To regenerate the bundled browser manifest after changing `assets/sample`:
+
+```bash
+node --experimental-strip-types scripts/build-browser-manifest.ts assets/sample src/ui/sample-manifest.json
+```
+
+## Plugin
 
 `src/core` is pure (no DOM, no canvas) and exposed as a built ESM entry (`dist/core/index.js` + `.d.ts`, built by `npm run build:core`):
 
@@ -101,7 +122,8 @@ src/core/    manifest.ts, rules.ts, levels.ts, log.ts, index.ts (pure)
 src/ui/      runner.ts (Canvas), prompt.ts (inspection overlay)
 src/cli/     build-manifest.ts (archive scanner CLI)
 assets/sample/  known-good and unknown fixture assets
-test/        Vitest suite (40 tests)
+test/        Vitest suite (41 tests)
+docs/screenshots/  README screenshots
 ```
 
 ## Deterministic runs
