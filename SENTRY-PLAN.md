@@ -27,7 +27,7 @@ TypeScript + Vite + Canvas + Node test runner (Vitest); no paid services, no eng
 Keep src/core pure (manifest, rules, scoring, seeded RNG) and src/ui thin (Canvas renderer + input); expose core as an ESM entry with a manifest.json declaring gameplay hooks (onAssetInspected, onDecision, onRunEnd) so a host can mount it as a browser plugin or embed it in another runner
 
 ## Steps
-- [ ] 1. npm init -y && install typescript, vite, vitest and a minimal test; run npm test
+- [x] 1. npm init -y && install typescript, vite, vitest and a minimal test; run npm test
 - [ ] 2. Add src/core/manifest.ts and scan a sample archive folder into a JSON manifest; test that sprites/textures/levels are indexed
 - [ ] 3. Add provenance fields (license, author, hash, dimensions, tags) and a validator; test that missing license is flagged
 - [ ] 4. Add src/core/rules.ts for lane decisions and fuel/risk scoring; test deterministic seeded runs
