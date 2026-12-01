@@ -37,5 +37,5 @@ Keep src/core pure (manifest, rules, scoring, seeded RNG) and src/ui thin (Canva
 - [x] 8. Add run log and replay/seed controls; test that the same seed reproduces the same run
 - [x] 9. Add sample archive fixtures under assets/sample with known good and unknown assets; test scanner against them
 - [x] 10. Add CLI command to rebuild manifest from an archive folder and print summary; test output JSON
-- [ ] 11. Wire UI decisions to core scoring and show fuel/risk HUD; test one full run end to end
+- [x] 11. Wire UI decisions to core scoring and show fuel/risk HUD; test one full run end to end
 - [ ] 12. Write README with how to run locally, how to add an archive, and how to wrap src/core as a plugin

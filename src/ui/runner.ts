@@ -192,17 +192,17 @@ export class Runner {
     ctx.fillStyle = '#0d1117';
     ctx.fillRect(0, 0, w, h);
     // lanes
-    const laneH = (h - 60) / 3;
+    const laneH = (h - 64) / 3;
     for (let i = 0; i < 3; i++) {
       ctx.fillStyle = i === scene.playerLane ? '#1c2430' : '#141a22';
-      ctx.fillRect(0, 40 + i * laneH, w, laneH);
+      ctx.fillRect(0, 64 + i * laneH, w, laneH);
       ctx.strokeStyle = '#2a3340';
-      ctx.strokeRect(0, 40 + i * laneH, w, laneH);
+      ctx.strokeRect(0, 64 + i * laneH, w, laneH);
     }
     // assets
     for (const a of scene.assets) {
       const x = a.x * w;
-      const y = 40 + a.lane * laneH + laneH / 2;
+      const y = 64 + a.lane * laneH + laneH / 2;
       ctx.fillStyle = a.license ? '#3fb950' : '#d29922';
       ctx.beginPath();
       ctx.arc(x, y, 12, 0, Math.PI * 2);
@@ -212,13 +212,24 @@ export class Runner {
       ctx.fillText(a.kind, x - 14, y + 26);
     }
     // player
-    const py = 40 + scene.playerLane * laneH + laneH / 2;
+    const py = 64 + scene.playerLane * laneH + laneH / 2;
     ctx.fillStyle = '#58a6ff';
     ctx.fillRect(40, py - 14, 24, 28);
-    // HUD
+    // HUD: fuel bar, risk bar, score/steps
     ctx.fillStyle = '#e6edf3';
-    ctx.font = '14px monospace';
-    ctx.fillText(`fuel ${this.state.fuel}  risk ${this.state.risk}  score ${this.state.score}  steps ${this.state.steps}`, 10, 22);
+    ctx.font = '12px monospace';
+    ctx.fillText(`score ${this.state.score}   steps ${this.state.steps}/${this.maxSteps}   verified ${this.state.verified}`, 10, 16);
+    const barW = 180;
+    ctx.fillStyle = '#2a3340'; ctx.fillRect(10, 24, barW, 10);
+    ctx.fillStyle = this.state.fuel > 30 ? '#3fb950' : '#d29922';
+    ctx.fillRect(10, 24, barW * Math.min(1, this.state.fuel / 100), 10);
+    ctx.fillStyle = '#e6edf3'; ctx.font = '10px monospace';
+    ctx.fillText(`fuel ${this.state.fuel}`, 10 + barW + 8, 33);
+    ctx.fillStyle = '#2a3340'; ctx.fillRect(10, 40, barW, 10);
+    ctx.fillStyle = this.state.risk > 60 ? '#f85149' : this.state.risk > 30 ? '#d29922' : '#58a6ff';
+    ctx.fillRect(10, 40, barW * Math.min(1, this.state.risk / 100), 10);
+    ctx.fillStyle = '#e6edf3';
+    ctx.fillText(`risk ${this.state.risk}`, 10 + barW + 8, 49);
     // prompt overlay
     if (this.pendingPrompt) {
       ctx.fillStyle = 'rgba(13,17,23,0.92)';
