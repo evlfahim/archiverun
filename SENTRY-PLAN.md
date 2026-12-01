@@ -40,6 +40,6 @@ Keep src/core pure (manifest, rules, scoring, seeded RNG) and src/ui thin (Canva
 - [x] 11. Wire UI decisions to core scoring and show fuel/risk HUD; test one full run end to end
 - [x] 12. Write README with how to run locally, how to add an archive, and how to wrap src/core as a plugin
 - [x] 13. Add a root index.html that loads src/ui/runner.ts and verify npm run dev and npm run build succeed
-- [ ] 14. Fix npm run manifest exit-code masking (e.g. node src/cli/build-manifest.ts or a wrapper that propagates exit 2 on usage errors)
+- [x] 14. Fix npm run manifest exit-code masking (e.g. node src/cli/build-manifest.ts or a wrapper that propagates exit 2 on usage errors)
 - [ ] 15. Ship a built JS artifact for src/core (e.g. tsc/vite build) and point package.json main/exports at it
 - [ ] 16. Wire the runner into index.html with a visible canvas/HUD and smoke-test it in a real browser

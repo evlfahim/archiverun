@@ -30,3 +30,15 @@ describe('build-manifest CLI', () => {
     expect(code).toBe(2);
   });
 });
+
+describe('npm run manifest wrapper', () => {
+  it('propagates exit 2 on usage error via npm run', () => {
+    let code = 0;
+    try {
+      execFileSync('npm', ['run', 'manifest'], { encoding: 'utf8', stdio: 'pipe' });
+    } catch (e: any) {
+      code = e.status;
+    }
+    expect(code).toBe(2);
+  });
+});

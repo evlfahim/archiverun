@@ -7,7 +7,7 @@
     "test": "vitest run",
     "build": "vite build",
     "dev": "vite",
-    "manifest": "node --experimental-strip-types src/cli/build-manifest.ts"
+    "manifest": "node scripts/manifest.mjs"
   },
   "keywords": [],
   "author": "",

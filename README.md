@@ -63,7 +63,7 @@ Scan it and print a summary:
 npm run manifest -- my-archive
 ```
 
-This prints JSON with counts, manifest hash, validation issues (missing license/author/dimensions) and per-level risk profiles.
+This prints JSON with counts, manifest hash, validation issues (missing license/author/dimensions) and per-level risk profiles. Exit codes: 0 on success, 1 on scan error, 2 on usage error (no folder given).
 
 ## Wrap src/core as a plugin
 
