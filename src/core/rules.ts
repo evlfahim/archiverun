@@ -1,4 +1,4 @@
-import type { AssetEntry, Manifest } from './manifest';
+import type { AssetEntry, Manifest } from './manifest.js';
 
 export type Lane = 'inspect' | 'repair' | 'flee';
 

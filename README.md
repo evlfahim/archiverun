@@ -67,12 +67,14 @@ This prints JSON with counts, manifest hash, validation issues (missing license/
 
 ## Wrap src/core as a plugin
 
-`src/core` is pure (no DOM, no canvas) and exposed as an ESM entry:
+`src/core` is pure (no DOM, no canvas) and exposed as a built ESM entry (`dist/core/index.js` + `.d.ts`, built by `npm run build:core`):
 
 ```ts
 import { scanArchive, validateManifest, runArchive, buildLog, replay, buildLevelProfiles } from 'archiverun-core';
-// or directly: import { scanArchive } from './src/core/index.ts'
+// or directly: import { scanArchive } from './dist/core/index.js'
 ```
+
+`package.json` `main`/`types`/`exports` point at the built artifact; `manifest.json` declares the same entry plus the gameplay hooks.
 
 `manifest.json` (repo root) declares the gameplay hooks a host can mount:
 

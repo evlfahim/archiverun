@@ -2,11 +2,23 @@
   "name": "archiverun-core",
   "version": "1.0.0",
   "description": "Pure gameplay core for ArchiveRun: manifest scanning, provenance rules, seeded scoring, level risk profiles and run logs.",
-  "entry": "./src/core/index.ts",
+  "entry": "./dist/core/index.js",
   "type": "module",
   "hooks": [
-    { "name": "onAssetInspected", "signature": "(asset: AssetEntry, state: RunState) => void", "description": "Fired when an asset is inspected (lane 'inspect')." },
-    { "name": "onDecision", "signature": "(record: DecisionRecord, state: RunState) => void", "description": "Fired after every lane decision is applied." },
-    { "name": "onRunEnd", "signature": "(log: RunLog, state: RunState) => void", "description": "Fired when the run ends (max steps or fuel depleted)." }
+    {
+      "name": "onAssetInspected",
+      "signature": "(asset: AssetEntry, state: RunState) => void",
+      "description": "Fired when an asset is inspected (lane 'inspect')."
+    },
+    {
+      "name": "onDecision",
+      "signature": "(record: DecisionRecord, state: RunState) => void",
+      "description": "Fired after every lane decision is applied."
+    },
+    {
+      "name": "onRunEnd",
+      "signature": "(log: RunLog, state: RunState) => void",
+      "description": "Fired when the run ends (max steps or fuel depleted)."
+    }
   ]
 }

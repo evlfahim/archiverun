@@ -2,12 +2,14 @@
   "name": "archiverun",
   "version": "1.0.0",
   "description": "ArchiveRun: a browser endless runner where asset provenance drives decisions",
-  "main": "src/core/index.ts",
+  "main": "./dist/core/index.js",
   "scripts": {
     "test": "vitest run",
-    "build": "vite build",
+    "build": "vite build && npm run build:core",
     "dev": "vite",
-    "manifest": "node scripts/manifest.mjs"
+    "manifest": "node scripts/manifest.mjs",
+    "build:core": "tsc -p tsconfig.build.json",
+    "prepublishOnly": "npm run build:core"
   },
   "keywords": [],
   "author": "",
@@ -20,11 +22,15 @@
   },
   "type": "module",
   "exports": {
-    ".": "./src/core/index.ts",
+    ".": {
+      "types": "./dist/core/index.d.ts",
+      "import": "./dist/core/index.js"
+    },
     "./manifest.json": "./manifest.json"
   },
   "files": [
-    "src/core",
+    "dist/core",
     "manifest.json"
-  ]
+  ],
+  "types": "./dist/core/index.d.ts"
 }

@@ -1,5 +1,5 @@
-import type { Manifest } from './manifest';
-import { newRun, runArchive, type RunState, type DecisionRecord, type Lane } from './rules';
+import type { Manifest } from './manifest.js';
+import { newRun, runArchive, type RunState, type DecisionRecord, type Lane } from './rules.js';
 
 export interface LogEntry extends DecisionRecord {
   fuel: number;
