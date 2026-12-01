@@ -22,6 +22,7 @@ export interface AssetEntry {
   license?: string;
   author?: string;
   tags: string[];
+  levelMeta?: { name?: string; difficulty?: number; risk?: string; notes?: string };
 }
 
 export interface Manifest {
@@ -93,6 +94,12 @@ export function scanArchive(root: string): Manifest {
               license: typeof meta.license === 'string' && meta.license.trim() ? meta.license.trim() : undefined,
               author: typeof meta.author === 'string' && meta.author.trim() ? meta.author.trim() : undefined,
               tags: Array.isArray(meta.tags) ? meta.tags.filter((t: any) => typeof t === 'string') : [],
+              levelMeta: {
+                name: typeof meta.name === 'string' ? meta.name : undefined,
+                difficulty: typeof meta.difficulty === 'number' ? meta.difficulty : undefined,
+                risk: typeof meta.risk === 'string' ? meta.risk : undefined,
+                notes: typeof meta.notes === 'string' ? meta.notes : undefined,
+              },
             });
           }
         }
