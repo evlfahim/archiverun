@@ -1,8 +1,8 @@
 {
   "name": "archiverun",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "ArchiveRun: a browser endless runner where asset provenance drives decisions",
+  "main": "src/core/index.ts",
   "scripts": {
     "test": "vitest run",
     "build": "vite build",
@@ -18,5 +18,13 @@
     "vite": "^8.4.0",
     "vitest": "^5.1.2"
   },
-  "type": "module"
+  "type": "module",
+  "exports": {
+    ".": "./src/core/index.ts",
+    "./manifest.json": "./manifest.json"
+  },
+  "files": [
+    "src/core",
+    "manifest.json"
+  ]
 }

@@ -41,7 +41,6 @@ describe('full run end to end', () => {
     const m = scanArchive(root);
     const r = new Runner(stubCanvas(), { manifest: m, seed: 'hud-seed', prompts: false });
     for (let i = 0; i < 5; i++) r.step();
-    const scene = r.draw ? null : null; // draw is side-effect only
     expect(r.state.fuel).toBe(Math.max(0, 100 + r.state.decisions.reduce((s, d) => s + d.fuelDelta, 0)));
     expect(r.state.risk).toBe(Math.max(0, Math.min(100, r.state.decisions.reduce((s, d) => s + d.riskDelta, 0))));
   });
