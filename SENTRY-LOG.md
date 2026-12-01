@@ -1,0 +1,2 @@
+- 2026-12-01 20:56 Step 1 done: npm init done; installed typescript, vite, vitest; added tsconfig.json (strict, ESNext, bundler resolution), test/smoke.test.ts; npm test passes (1 test).
+- 2026-12-01 16:58 Step 2 done: src/core/manifest.ts scans archive root (sprites/, textures/, levels/) into a JSON manifest (id, kind, path, format, PNG dimensions, bytes, counts); sample fixtures under assets/sample; test/manifest.test.ts verifies sprites/textures/levels indexed. tsc clean, 5 tests pass.
