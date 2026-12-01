@@ -1,5 +1,6 @@
 import type { Manifest, AssetEntry } from '../core/manifest';
 import { newRun, applyDecision, decideLane, type RunState, type Lane, type Rng } from '../core/rules';
+import { buildPrompt, type PromptModel } from './prompt';
 
 export interface SceneAsset {
   id: string;
@@ -52,6 +53,7 @@ export interface RunnerOptions {
   manifest: Manifest;
   seed: number | string;
   maxSteps?: number;
+  prompts?: boolean; // pause for inspection prompt (default true)
   onDecision?: (rec: { assetId: string; lane: Lane }) => void;
 }
 
@@ -61,8 +63,11 @@ export class Runner {
   rng: Rng;
   assets: AssetEntry[];
   maxSteps: number;
+  prompts: boolean;
   scroll = 0;
   running = false;
+  pendingAsset: AssetEntry | null = null;
+  pendingPrompt: PromptModel | null = null;
   private raf = 0;
   private last = 0;
   private onDecision?: (rec: { assetId: string; lane: Lane }) => void;
@@ -73,6 +78,7 @@ export class Runner {
     this.rng = rng;
     this.assets = opts.manifest.assets;
     this.maxSteps = opts.maxSteps ?? 20;
+    this.prompts = opts.prompts ?? true;
     this.onDecision = opts.onDecision;
   }
 
@@ -96,11 +102,18 @@ export class Runner {
     cancelAnimationFrame(this.raf);
   }
 
-  /** Advance one decision (called by input or auto-step). Returns the record. */
+  /** Advance one decision. With prompts on, pauses and returns the prompt instead. */
   step() {
     if (this.assets.length === 0) return undefined;
     if (this.state.steps >= this.maxSteps || this.state.fuel <= 0) return undefined;
+    if (this.pendingPrompt) return undefined;
     const a = this.assets[Math.floor(this.rng.next() * this.assets.length)];
+    if (this.prompts) {
+      this.pendingAsset = a;
+      this.pendingPrompt = buildPrompt(a);
+      this.draw();
+      return undefined;
+    }
     const lane = decideLane(a, this.rng);
     const rec = applyDecision(this.state, a, lane);
     this.onDecision?.({ assetId: rec.assetId, lane: rec.lane });
@@ -108,13 +121,34 @@ export class Runner {
     return rec;
   }
 
+  /** Resolve a pending prompt with a lane. Returns the decision record. */
+  resolvePrompt(lane: Lane) {
+    const a = this.pendingAsset;
+    if (!a) return undefined;
+    this.pendingAsset = null;
+    this.pendingPrompt = null;
+    const rec = applyDecision(this.state, a, lane);
+    this.onDecision?.({ assetId: rec.assetId, lane: rec.lane });
+    this.draw();
+    return rec;
+  }
+
   handleKey(key: string): boolean {
+    const laneMap: Record<string, Lane> = { '1': 'inspect', '2': 'repair', '3': 'flee', i: 'inspect', r: 'repair', f: 'flee' };
+    const lane = laneMap[key.toLowerCase()];
+    if (this.pendingPrompt) {
+      if (lane) { this.resolvePrompt(lane); return true; }
+      if (key === ' ' || key === 'Enter') {
+        const a = this.pendingAsset!;
+        this.resolvePrompt(decideLane(a, this.rng));
+        return true;
+      }
+      return false;
+    }
     if (key === ' ' || key === 'Enter') {
       this.step();
       return true;
     }
-    const laneMap: Record<string, Lane> = { '1': 'inspect', '2': 'repair', '3': 'flee', i: 'inspect', r: 'repair', f: 'flee' };
-    const lane = laneMap[key.toLowerCase()];
     if (lane) {
       if (this.assets.length === 0) return false;
       const a = this.assets[Math.floor(this.rng.next() * this.assets.length)];
@@ -163,5 +197,18 @@ export class Runner {
     ctx.fillStyle = '#e6edf3';
     ctx.font = '14px monospace';
     ctx.fillText(`fuel ${this.state.fuel}  risk ${this.state.risk}  score ${this.state.score}  steps ${this.state.steps}`, 10, 22);
+    // prompt overlay
+    if (this.pendingPrompt) {
+      ctx.fillStyle = 'rgba(13,17,23,0.92)';
+      ctx.fillRect(0, 0, w, h);
+      ctx.fillStyle = '#58a6ff';
+      ctx.font = '16px monospace';
+      ctx.fillText('INSPECTION PROMPT', 20, 40);
+      ctx.fillStyle = '#e6edf3';
+      ctx.font = '12px monospace';
+      this.pendingPrompt.lines.forEach((ln, i) => ctx.fillText(ln, 20, 70 + i * 18));
+      ctx.fillStyle = '#3fb950';
+      ctx.fillText('[1] inspect   [2] repair   [3] flee   (space = auto)', 20, h - 24);
+    }
   }
 }
