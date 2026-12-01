@@ -21,13 +21,16 @@ describe('levels', () => {
   it('builds profiles from the sample archive', () => {
     const m = scanArchive(root);
     const profiles = buildLevelProfiles(m);
-    expect(profiles.length).toBe(1);
-    const p = profiles[0];
+    expect(profiles.length).toBe(2);
+    const p = profiles.find(x => x.id === 'level:level1')!;
     expect(p.id).toBe('level:level1');
     expect(p.difficulty).toBe(1);
     expect(p.riskLabel).toBe('low');
     expect(p.license).toBe('CC0');
     expect(p.issues).toEqual([]);
+    const p2 = profiles.find(x => x.id === 'level:level2')!;
+    expect(p2.difficulty).toBe(3);
+    expect(p2.issues.length).toBeGreaterThan(0);
   });
 
   it('flags missing license/author in risk score', () => {
