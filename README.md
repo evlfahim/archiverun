@@ -13,9 +13,11 @@ TypeScript + Vite + Canvas + Vitest. No engine install, no paid services.
 ```bash
 npm install
 npm test          # 40 tests
-npm run dev       # Vite dev server (browser runner)
+npm run dev       # Vite dev server (browser runner at http://localhost:5173/)
 npm run build     # production build
 ```
+
+The root `index.html` loads `src/ui/main.ts`, which mounts the Canvas runner (`src/ui/runner.ts`) with the bundled sample manifest (`src/ui/sample-manifest.json`, generated from `assets/sample`).
 
 The runner is driven by a seeded RNG, so the same seed always replays the same run.
 
@@ -25,6 +27,12 @@ The runner is driven by a seeded RNG, so the same seed always replays the same r
 - **1 / i** — inspect   **2 / r** — repair   **3 / f** — flee
 
 Inspection prompts pause the run and show the asset's provenance (path, format, dimensions, bytes, hash, license, author, tags, risk, fuel value). Resolving the prompt applies the decision through core scoring.
+
+To regenerate the bundled browser manifest after changing `assets/sample`:
+
+```bash
+node --experimental-strip-types scripts/build-browser-manifest.ts assets/sample src/ui/sample-manifest.json
+```
 
 ## Add an archive
 

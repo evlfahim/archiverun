@@ -1,0 +1,129 @@
+{
+  "root": "assets/sample",
+  "generatedAt": "2026-12-01T17:19:09.870Z",
+  "assets": [
+    {
+      "id": "sprite:sprites/boss.png",
+      "kind": "sprite",
+      "path": "sprites/boss.png",
+      "format": "png",
+      "width": 32,
+      "height": 32,
+      "bytes": 98,
+      "hash": "cb3a211863ed347825fd9d120df7f9342b68af015a01de4bedf2753ccfc9d98a",
+      "tags": []
+    },
+    {
+      "id": "sprite:sprites/enemy.png",
+      "kind": "sprite",
+      "path": "sprites/enemy.png",
+      "format": "png",
+      "width": 16,
+      "height": 16,
+      "bytes": 79,
+      "hash": "25b27e918ee8ad48d08065d27ef6c8a6fe7eba55b3a5ddc93bd26114a56bc4dc",
+      "author": "Unknown",
+      "tags": [
+        "enemy"
+      ]
+    },
+    {
+      "id": "sprite:sprites/hero.png",
+      "kind": "sprite",
+      "path": "sprites/hero.png",
+      "format": "png",
+      "width": 32,
+      "height": 32,
+      "bytes": 98,
+      "hash": "cb3a211863ed347825fd9d120df7f9342b68af015a01de4bedf2753ccfc9d98a",
+      "license": "CC0",
+      "author": "Jane Doe",
+      "tags": [
+        "hero",
+        "player"
+      ]
+    },
+    {
+      "id": "texture:textures/cloud.png",
+      "kind": "texture",
+      "path": "textures/cloud.png",
+      "format": "png",
+      "width": 64,
+      "height": 64,
+      "bytes": 179,
+      "hash": "4ba4df268bad2196b7f4d94e6fd2e125fb07d351e846ca562693988a527f1f84",
+      "author": "Unknown",
+      "tags": [
+        "cloud"
+      ]
+    },
+    {
+      "id": "texture:textures/ground.png",
+      "kind": "texture",
+      "path": "textures/ground.png",
+      "format": "png",
+      "width": 64,
+      "height": 64,
+      "bytes": 179,
+      "hash": "4ba4df268bad2196b7f4d94e6fd2e125fb07d351e846ca562693988a527f1f84",
+      "license": "MIT",
+      "author": "Jane Doe",
+      "tags": [
+        "ground"
+      ]
+    },
+    {
+      "id": "texture:textures/sky.png",
+      "kind": "texture",
+      "path": "textures/sky.png",
+      "format": "png",
+      "width": 128,
+      "height": 32,
+      "bytes": 144,
+      "hash": "64619f93828f062df9e39f68c1b6f75078b8cd86aaaea6b58cdaaed472f72eec",
+      "author": "Jane Doe",
+      "tags": [
+        "sky"
+      ]
+    },
+    {
+      "id": "level:level1",
+      "kind": "level",
+      "path": "levels/level1",
+      "format": "json",
+      "bytes": 512,
+      "hash": "864c16b2f7f5ab87613359bb634fb9cc89c80012db13faa44b26b828690ff78e",
+      "license": "CC0",
+      "author": "Jane Doe",
+      "tags": [
+        "intro"
+      ],
+      "levelMeta": {
+        "name": "Level 1",
+        "difficulty": 1,
+        "risk": "low",
+        "notes": "intro"
+      }
+    },
+    {
+      "id": "level:level2",
+      "kind": "level",
+      "path": "levels/level2",
+      "format": "json",
+      "bytes": 512,
+      "hash": "7245ff1445235cdfa09fa5029ffa656e33ff2975c8f52b573a36f5593e223ebe",
+      "tags": [],
+      "levelMeta": {
+        "name": "Level 2",
+        "difficulty": 3,
+        "risk": "medium",
+        "notes": "unknown provenance"
+      }
+    }
+  ],
+  "counts": {
+    "sprite": 3,
+    "texture": 3,
+    "level": 2
+  }
+}

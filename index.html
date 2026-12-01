@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ArchiveRun</title>
+    <style>
+      :root { color-scheme: dark; }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0; min-height: 100vh; display: flex; flex-direction: column;
+        align-items: center; justify-content: center; gap: 12px;
+        background: #0d1117; color: #e6edf3; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      }
+      h1 { font-size: 20px; letter-spacing: 2px; margin: 0; color: #58a6ff; }
+      .controls { display: flex; gap: 8px; align-items: center; }
+      input[type=text] {
+        background: #141a22; color: #e6edf3; border: 1px solid #2a3340;
+        padding: 6px 8px; border-radius: 4px; font: inherit; width: 160px;
+      }
+      button {
+        background: #1c2430; color: #e6edf3; border: 1px solid #2a3340;
+        padding: 6px 12px; border-radius: 4px; font: inherit; cursor: pointer;
+      }
+      button:hover { border-color: #58a6ff; }
+      canvas {
+        width: min(900px, 96vw); height: auto; aspect-ratio: 2 / 1;
+        border: 1px solid #2a3340; border-radius: 8px; background: #0d1117;
+      }
+      #status { min-height: 1.2em; color: #8b949e; font-size: 12px; }
+      .hint { color: #8b949e; font-size: 12px; }
+      kbd { background: #1c2430; border: 1px solid #2a3340; border-radius: 3px; padding: 1px 5px; }
+    </style>
+  </head>
+  <body>
+    <h1>ARCHIVERUN</h1>
+    <div class="controls">
+      <label for="seed">seed</label>
+      <input id="seed" type="text" value="archive-1" />
+      <button id="restart">Restart</button>
+      <button id="auto">Auto-inspect</button>
+    </div>
+    <canvas id="game" width="900" height="450"></canvas>
+    <div id="status"></div>
+    <p class="hint">
+      <kbd>Space</kbd> step &nbsp; <kbd>1</kbd> inspect &nbsp; <kbd>2</kbd> repair &nbsp; <kbd>3</kbd> flee
+      &nbsp; — inspections pause the run and show asset provenance.
+    </p>
+    <script type="module" src="/src/ui/main.ts"></script>
+  </body>
+</html>
