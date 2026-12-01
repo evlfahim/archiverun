@@ -30,7 +30,7 @@ Keep src/core pure (manifest, rules, scoring, seeded RNG) and src/ui thin (Canva
 - [x] 1. npm init -y && install typescript, vite, vitest and a minimal test; run npm test
 - [x] 2. Add src/core/manifest.ts and scan a sample archive folder into a JSON manifest; test that sprites/textures/levels are indexed
 - [x] 3. Add provenance fields (license, author, hash, dimensions, tags) and a validator; test that missing license is flagged
-- [ ] 4. Add src/core/rules.ts for lane decisions and fuel/risk scoring; test deterministic seeded runs
+- [x] 4. Add src/core/rules.ts for lane decisions and fuel/risk scoring; test deterministic seeded runs
 - [ ] 5. Add src/core/levels.ts that turns archive folders into level risk profiles; test difficulty/risk mapping
 - [ ] 6. Add src/ui/runner.ts Canvas renderer and input loop; verify it renders a seeded run
 - [ ] 7. Add inspection prompt UI that pauses the run and shows asset provenance; test decision application through core
